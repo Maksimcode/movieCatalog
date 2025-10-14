@@ -16,7 +16,7 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:srcCompat="@drawable/signinlogo" />
+        app:srcCompat="@drawable/sign_in_icon" />
 
     <Button
         android:id="@+id/button"
@@ -52,7 +52,6 @@
         app:layout_constraintStart_toStartOf="parent"
         app:strokeColor="#B7B7B7"
         app:strokeWidth="1dp" />
-
 
     <EditText
         android:id="@+id/editTextTextPassword"
