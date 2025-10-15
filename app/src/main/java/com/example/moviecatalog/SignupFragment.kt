@@ -22,8 +22,6 @@ class SignupFragment : Fragment() {
         binding.goToLogin.setOnClickListener {
             it.findNavController().popBackStack()
         }
-
         return binding.root
     }
-
 }

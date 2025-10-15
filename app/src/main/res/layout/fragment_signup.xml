@@ -159,10 +159,12 @@
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="16dp"
                 android:background="@drawable/stroke_bg"
+                android:drawableEnd="@drawable/calendar_icon"
                 android:ems="10"
                 android:hint="Дата рождения"
                 android:inputType="date"
                 android:paddingStart="16dp"
+                android:paddingEnd="16dp"
                 android:textColor="#EF3A01"
                 android:textColorHint="#D1D1D1"
                 android:textSize="14sp" />
