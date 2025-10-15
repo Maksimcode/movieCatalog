@@ -1,0 +1,61 @@
+package com.example.moviecatalog.network
+
+import retrofit2.http.Body
+import retrofit2.http.DELETE
+import retrofit2.http.GET
+import retrofit2.http.POST
+import retrofit2.http.PUT
+import retrofit2.http.Path
+
+interface ApiService {
+
+    // Auth
+    @POST("account/register")
+    suspend fun getRegister()
+
+    @POST("account/login")
+    suspend fun getLogin()
+
+    @POST("account/logout")
+    suspend fun logout()
+
+    // FavoritesMovies
+
+    @GET("favorites")
+    suspend fun getFavorites()
+
+    @POST("account/favorites/{id}/add")
+    suspend fun addFavorite(@Path("id") id: String)
+
+    @DELETE("account/favorites/{id}/delete")
+    suspend fun deleteFavorite(@Path("id") id: String)
+
+    // Movie
+
+    @GET("movies/{page}")
+    suspend fun getMovies(@Path("page") id: String)
+
+    @GET("movies/details/{id}")
+    suspend fun getDetails(@Path("id") id: String)
+
+    // Review
+
+    @POST("movie/{movieId}/review/add")
+    suspend fun addReview(@Path("movieId") id: String)
+
+    @PUT("movie/{movieId}/review/{id}/edit")
+    suspend fun editReview(@Path("id") id: String)
+
+    @DELETE("movie/{movieId}/review/{id}/delete")
+    suspend fun deleteReview(@Path("id") id: String)
+
+    // User
+
+    @GET("account/profile")
+    suspend fun getProfile()
+
+    @PUT("account/profile")
+    suspend fun putProfile()
+
+
+}
