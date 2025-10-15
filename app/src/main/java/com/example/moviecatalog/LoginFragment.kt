@@ -22,6 +22,10 @@ class LoginFragment : Fragment() {
             it.findNavController().navigate(R.id.action_loginFragment_to_signupFragment)
         }
 
+        binding.loginButton.setOnClickListener{
+            it.findNavController().navigate(R.id.action_loginFragment_to_mainFragment)
+        }
+
         return binding.root
     }
 }
