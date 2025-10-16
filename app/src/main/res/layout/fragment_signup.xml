@@ -4,7 +4,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#150D0B"
+    android:background="@color/background_color"
     tools:context=".SignupFragment">
 
     <androidx.constraintlayout.utils.widget.ImageFilterView
@@ -24,27 +24,26 @@
         android:layout_marginStart="16dp"
         android:layout_marginTop="16dp"
         android:layout_marginEnd="16dp"
-        android:text="Регистрация"
-        android:textColor="#EF3A01"
+        android:text="@string/registration"
+        android:textColor="@color/orange"
         android:textSize="24sp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/imageFilterView" />
 
     <Button
-        android:id="@+id/goToLogin"
+        android:id="@+id/goToLoginButton"
         android:layout_width="0dp"
         android:layout_height="44dp"
         android:layout_marginStart="16dp"
         android:layout_marginEnd="16dp"
         android:layout_marginBottom="16dp"
         android:backgroundTint="#00FFFFFF"
-        android:text="У меня уже есть аккаунт"
-        android:textColor="#EF3A01"
+        android:text="@string/i_already_have_an_account"
+        android:textColor="@color/orange"
         android:textSize="16sp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.0"
         app:layout_constraintStart_toStartOf="parent" />
 
     <Button
@@ -57,13 +56,12 @@
         android:background="@drawable/stroke_bg"
         android:backgroundTint="@null"
         app:backgroundTint="@null"
-        android:text="Зарегистрироваться"
-        android:textColor="#EF3A01"
+        android:text="@string/to_signup"
+        android:textColor="@color/orange"
         android:textSize="16sp"
         app:cornerRadius="4dp"
-        app:layout_constraintBottom_toTopOf="@+id/goToLogin"
+        app:layout_constraintBottom_toTopOf="@+id/goToLoginButton"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="1.0"
         app:layout_constraintStart_toStartOf="parent" />
 
     <ScrollView
@@ -84,90 +82,60 @@
             android:orientation="vertical">
 
             <EditText
+                style="@style/input_field"
                 android:id="@+id/signupLogin"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:layout_marginBottom="16dp"
-                android:background="@drawable/stroke_bg"
-                android:ems="10"
-                android:hint="Логин"
-                android:inputType="text"
-                android:paddingStart="16dp"
-                android:textColor="#EF3A01"
-                android:textColorHint="#D1D1D1"
-                android:textSize="14sp" />
+                android:hint="@string/login"
+                android:inputType="text" />
 
             <EditText
+                style="@style/input_field"
                 android:id="@+id/signupEmail"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="16dp"
-                android:background="@drawable/stroke_bg"
-                android:ems="10"
-                android:hint="Email"
-                android:inputType="textEmailAddress"
-                android:paddingStart="16dp"
-                android:textColor="#EF3A01"
-                android:textColorHint="#D1D1D1"
-                android:textSize="14sp" />
+                android:hint="@string/email"
+                android:inputType="textEmailAddress" />
 
             <EditText
+                style="@style/input_field"
                 android:id="@+id/signupUsername"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="16dp"
-                android:background="@drawable/stroke_bg"
-                android:ems="10"
-                android:hint="Имя"
-                android:inputType="text"
-                android:paddingStart="16dp"
-                android:textColor="#EF3A01"
-                android:textColorHint="#D1D1D1"
-                android:textSize="14sp" />
+                android:hint="@string/name"
+                android:inputType="text" />
 
             <EditText
+                style="@style/input_field"
                 android:id="@+id/signupPassword"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="16dp"
-                android:background="@drawable/stroke_bg"
-                android:ems="10"
-                android:hint="Пароль"
-                android:inputType="textPassword"
-                android:paddingStart="16dp"
-                android:textColor="#EF3A01"
-                android:textColorHint="#D1D1D1"
-                android:textSize="14sp" />
+                android:hint="@string/password"
+                android:inputType="textPassword" />
 
             <EditText
+                style="@style/input_field"
                 android:id="@+id/signupSamePassword"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="16dp"
-                android:background="@drawable/stroke_bg"
-                android:ems="10"
-                android:hint="Подтвердите пароль"
-                android:inputType="textPassword"
-                android:padding="16dp"
-                android:textColor="#EF3A01"
-                android:textColorHint="#D1D1D1"
-                android:textSize="14sp" />
+                android:hint="@string/same_password"
+                android:inputType="textPassword" />
 
             <EditText
+                style="@style/input_field"
                 android:id="@+id/signupDateOfBirth"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="16dp"
-                android:background="@drawable/stroke_bg"
                 android:drawableEnd="@drawable/calendar_icon"
-                android:ems="10"
-                android:hint="Дата рождения"
+                android:hint="@string/date_of_birth"
                 android:inputType="date"
-                android:paddingStart="16dp"
-                android:paddingEnd="16dp"
-                android:textColor="#EF3A01"
-                android:textColorHint="#D1D1D1"
-                android:textSize="14sp" />
+              />
 
             <com.google.android.material.chip.Chip
                 android:id="@+id/chip"

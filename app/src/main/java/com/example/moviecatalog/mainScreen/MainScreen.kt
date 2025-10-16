@@ -10,7 +10,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.tooling.preview.Preview
 
 @Composable
-fun MainScreen() {
+fun MovieScreen() {
 
     Box(
         modifier = Modifier
@@ -23,6 +23,6 @@ fun MainScreen() {
 
 @Preview(showBackground = true, backgroundColor = 0xFF150D0B)
 @Composable
-private fun MainScreenPreview() {
-    MainScreen()
+private fun MovieScreenPreview() {
+    MovieScreen()
 }

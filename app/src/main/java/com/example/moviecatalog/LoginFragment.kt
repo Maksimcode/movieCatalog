@@ -15,10 +15,10 @@ class LoginFragment : Fragment() {
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View? {
-        // Inflate the layout for this fragment
+
         binding = FragmentLoginBinding.inflate(inflater, container, false)
 
-        binding.goToSignup.setOnClickListener {
+        binding.goToSignupButton.setOnClickListener {
             it.findNavController().navigate(R.id.action_loginFragment_to_signupFragment)
         }
 

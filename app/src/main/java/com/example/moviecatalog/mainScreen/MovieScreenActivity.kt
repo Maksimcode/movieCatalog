@@ -6,13 +6,13 @@ import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import com.example.moviecatalog.ui.MovieCatalogTheme
 
-class MainActivity : AppCompatActivity() {
+class MovieScreenActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent{
             MovieCatalogTheme {
-                MainScreen()
+                MovieScreen()
             }
         }
     }

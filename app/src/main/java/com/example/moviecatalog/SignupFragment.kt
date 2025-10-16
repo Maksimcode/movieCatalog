@@ -16,10 +16,9 @@ class SignupFragment : Fragment() {
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View? {
-        // Inflate the layout for this fragment
         binding = FragmentSignupBinding.inflate(inflater, container, false)
 
-        binding.goToLogin.setOnClickListener {
+        binding.goToLoginButton.setOnClickListener {
             it.findNavController().popBackStack()
         }
         return binding.root

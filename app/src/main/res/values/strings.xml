@@ -1,5 +1,18 @@
 <resources>
     <string name="app_name">MovieCatalog</string>
-    <!-- TODO: Remove or change this placeholder text -->
-    <string name="hello_blank_fragment">Hello blank fragment</string>
+    <string name="registration">Регистрация</string>
+    <string name="i_already_have_an_account">У меня уже есть аккаунт</string>
+    <string name="to_signup">Зарегистрироваться</string>
+    <string name="login">Логин</string>
+    <string name="email">Email</string>
+    <string name="name">Имя</string>
+    <string name="password">Пароль</string>
+    <string name="same_password">Подтвердите пароль</string>
+    <string name="date_of_birth">Дата рождения</string>
+    <string name="profile">Профиль</string>
+    <string name="main_screen_title">Главное</string>
+    <string name="collection_screen_title">Коллекция</string>
+    <string name="to_signup_button_text">Регистрация</string>
+    <string name="to_login_button_text">Войти</string>
+
 </resources>
