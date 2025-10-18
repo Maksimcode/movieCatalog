@@ -1,10 +1,36 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
+<resources xmlns:android="http://schemas.android.com/apk/res/android">
+
     <style name="input_field">
         <item name="android:padding">16dp</item>
-        <item name="android:textColor">"@color/orange"</item>
-        <item name="android:textColorHint">"@color/text_hint_color"</item>
+        <item name="android:textColor">@color/orange</item>
+        <item name="android:textColorHint">@color/gray</item>
         <item name="android:textSize">14sp</item>
-        <item name="android:background">"@drawable/stroke_bg"</item>
+        <item name="android:background">@drawable/stroke_bg</item>
     </style>
+
+    <style name="authorization_button">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:textColor">@color/orange</item>
+        <item name="android:backgroundTint">@android:color/transparent</item>
+    </style>
+
+    <style name="variable_authorization_button" parent="authorization_button">
+        <item name="android:background">@drawable/variable_button</item>
+        <item name="android:textColor">@color/filled_input_button_text</item>
+        <item name="android:backgroundTint">@null</item>
+    </style>
+
+    <style name="Base.Theme.BottomNavigation" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/bottom_nav_bar_color</item>
+        <item name="colorPrimaryVariant">@color/bottom_nav_bar_color</item>
+    </style>
+
+    <style name="App.Custom.Indicator" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
+        <item name="android:color">@color/orange</item>
+    </style>
+
+
 </resources>

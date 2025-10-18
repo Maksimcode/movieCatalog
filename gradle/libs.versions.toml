@@ -1,4 +1,5 @@
 [versions]
+activityComposeVersion = "1.11.0"
 agp = "8.9.2"
 coreSplashscreen = "1.0.0"
 kotlin = "2.0.21"
@@ -16,6 +17,8 @@ material3 = "1.1.0"
 materialVersion = "1.9.0"
 navigationCompose = "2.9.5"
 kotlinxSerialization = "1.6.3"
+navigationFragmentKtx = "2.9.5"
+navigationUiKtx = "2.9.5"
 retrofit = "2.11.0"
 okhttp = "4.12.0"
 navigationFragment = "2.9.5"
@@ -23,8 +26,12 @@ ui = "1.5.0"
 uiToolingPreview = "1.5.0"
 
 [libraries]
+androidx-activity-compose-v1110 = { module = "androidx.activity:activity-compose", version.ref = "activityComposeVersion" }
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
 androidx-core-splashscreen = { module = "androidx.core:core-splashscreen", version.ref = "coreSplashscreen" }
+androidx-navigation-fragment-ktx = { module = "androidx.navigation:navigation-fragment-ktx", version.ref = "navigationFragmentKtx" }
+androidx-navigation-ui-ktx = { module = "androidx.navigation:navigation-ui-ktx", version.ref = "navigationUiKtx" }
+androidx-ui-tooling = { module = "androidx.compose.ui:ui-tooling" }
 androidx-ui-tooling-preview = { module = "androidx.compose.ui:ui-tooling-preview", version.ref = "uiToolingPreview" }
 junit = { group = "junit", name = "junit", version.ref = "junit" }
 androidx-junit = { group = "androidx.test.ext", name = "junit", version.ref = "junitVersion" }

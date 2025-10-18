@@ -3,6 +3,8 @@
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
     <color name="orange">#EF3A01</color>
-    <color name="text_hint_color">#B7B7B7</color>
+    <color name="gray">#B7B7B7</color>
     <color name="background_color">#150D0B</color>
+    <color name="bottom_nav_bar_color">#1C1A19</color>
 </resources>
+

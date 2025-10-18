@@ -32,13 +32,14 @@
         app:layout_constraintTop_toBottomOf="@+id/imageFilterView" />
 
     <Button
+        style="@style/authorization_button"
         android:id="@+id/goToLoginButton"
         android:layout_width="0dp"
-        android:layout_height="44dp"
+        android:layout_height="wrap_content"
         android:layout_marginStart="16dp"
         android:layout_marginEnd="16dp"
         android:layout_marginBottom="16dp"
-        android:backgroundTint="#00FFFFFF"
+        android:backgroundTint="@android:color/transparent"
         android:text="@string/i_already_have_an_account"
         android:textColor="@color/orange"
         android:textSize="16sp"
@@ -47,9 +48,10 @@
         app:layout_constraintStart_toStartOf="parent" />
 
     <Button
+        style="@style/variable_authorization_button"
         android:id="@+id/signupButton"
         android:layout_width="0dp"
-        android:layout_height="44dp"
+        android:layout_height="wrap_content"
         android:layout_marginStart="16dp"
         android:layout_marginEnd="16dp"
         android:layout_marginBottom="8dp"
@@ -85,7 +87,7 @@
                 style="@style/input_field"
                 android:id="@+id/signupLogin"
                 android:layout_width="match_parent"
-                android:layout_height="match_parent"
+                android:layout_height="wrap_content"
                 android:layout_marginBottom="16dp"
                 android:hint="@string/login"
                 android:inputType="text" />

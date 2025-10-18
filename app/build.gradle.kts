@@ -43,6 +43,7 @@ android {
 }
 
 dependencies {
+
     // Compose
     implementation(libs.androidx.activity.compose)
     implementation(platform(libs.androidx.compose.bom))
@@ -52,6 +53,8 @@ dependencies {
 
     // Навигация с Compose
     implementation(libs.androidx.navigation.compose)
+    implementation(libs.androidx.navigation.fragment.ktx)
+    implementation(libs.androidx.navigation.ui.ktx)
 
     // Работа с сетью
     implementation(libs.retrofit.core)
@@ -61,11 +64,14 @@ dependencies {
     // Сериализация JSON
     implementation(libs.kotlinx.serialization.json)
 
+    implementation(libs.androidx.activity.compose.v1110)
+
     implementation(libs.ui)
     implementation(libs.material3)
     implementation(libs.material.v190)
     implementation(libs.androidx.core.splashscreen)
     implementation(libs.androidx.ui.tooling.preview)
+    debugImplementation(libs.androidx.ui.tooling)
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.appcompat)
     implementation(libs.material)
