@@ -55,13 +55,9 @@
         android:layout_marginStart="16dp"
         android:layout_marginEnd="16dp"
         android:layout_marginBottom="8dp"
-        android:background="@drawable/stroke_bg"
-        android:backgroundTint="@null"
-        app:backgroundTint="@null"
         android:text="@string/to_signup"
-        android:textColor="@color/orange"
-        android:textSize="16sp"
-        app:cornerRadius="4dp"
+        android:enabled="false"
+        app:backgroundTint="@null"
         app:layout_constraintBottom_toTopOf="@+id/goToLoginButton"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent" />
@@ -134,16 +130,49 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="16dp"
+                android:clickable="false"
+                android:focusable="false"
+                android:cursorVisible="false"
                 android:drawableEnd="@drawable/calendar_icon"
                 android:hint="@string/date_of_birth"
                 android:inputType="date"
               />
 
-            <com.google.android.material.chip.Chip
-                android:id="@+id/chip"
+            <com.google.android.material.button.MaterialButtonToggleGroup
+                android:id="@+id/genderToggleGroup"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:textSize="14sp" />
+                app:layout_constraintBottom_toTopOf="@+id/login"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:selectionRequired="true"
+                app:singleSelection="true">
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/buttonMale"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/gender_male"
+                    android:textColor="@color/gender_selection_text_color"
+                    app:backgroundTint="@color/gender_selection_background_color"
+                    app:strokeColor="@color/gray"
+                    app:strokeWidth="1dp"
+                    app:shapeAppearanceOverlay="@style/ShapeAppearance.App.SegmentedButton"/>
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/buttonFemale"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/gender_female"
+                    android:textColor="@color/gender_selection_text_color"
+                    app:backgroundTint="@color/gender_selection_background_color"
+                    app:strokeColor="@color/gray"
+                    app:strokeWidth="1dp"
+                    app:shapeAppearanceOverlay="@style/ShapeAppearance.App.SegmentedButton"/>
+
+            </com.google.android.material.button.MaterialButtonToggleGroup>
 
         </LinearLayout>
     </ScrollView>

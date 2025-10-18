@@ -14,5 +14,7 @@
     <string name="collection_screen_title">Коллекция</string>
     <string name="to_signup_button_text">Регистрация</string>
     <string name="to_login_button_text">Войти</string>
+    <string name="gender_male">Мужчина</string>
+    <string name="gender_female">Женщина</string>
 
 </resources>
