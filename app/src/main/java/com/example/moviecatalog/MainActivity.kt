@@ -1,6 +1,7 @@
 package com.example.moviecatalog
 
 import android.os.Bundle
+import android.view.View
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
@@ -9,52 +10,50 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.fragment.app.Fragment
 import androidx.navigation.NavController
 import androidx.navigation.findNavController
+import androidx.navigation.fragment.NavHostFragment
+import androidx.navigation.ui.setupWithNavController
+import com.example.moviecatalog.databinding.ActivityMainBinding
 import com.google.android.material.bottomnavigation.BottomNavigationView
 
 class MainActivity : AppCompatActivity() {
 
     private lateinit var navController: NavController
-//    private lateinit var bottomNavigationView: BottomNavigationView
+    private lateinit var binding: ActivityMainBinding
+    private lateinit var bottomNavigationView: BottomNavigationView
+
+    private val topLevelDestinations = setOf(
+        R.id.loginFragment,
+        R.id.signupFragment
+    )
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         installSplashScreen()
         enableEdgeToEdge()
-        setContentView(R.layout.activity_main)
+        binding = ActivityMainBinding.inflate(layoutInflater)
+        setContentView(binding.root)
+
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
         }
+        val navHostFragment = supportFragmentManager.findFragmentById(R.id.navHostFragmentContainerView) as NavHostFragment
+        navController = navHostFragment.navController
 
-//        bottomNavigationView = findViewById(R.id.bottom_navigation)
-//
-//        bottomNavigationView.setOnItemSelectedListener { menuItem ->
-//            when(menuItem.itemId){
-//                R.id.bottom_main -> {
-//                    replaceFragment(MainFragment())
-//                    true
-//                }
-//                R.id.bottom_collections -> {
-//                    replaceFragment(CollectionFragment())
-//                    true
-//                }
-//                R.id.bottom_profile -> {
-//                    replaceFragment(ProfileFragment())
-//                    true
-//                }
-//                else -> false
-//            }
-//        }
-//        replaceFragment(MainFragment())
+        bottomNavigationView = binding.bottomNavigation
+
+        bottomNavigationView.setupWithNavController(navController)
+
+        navController.addOnDestinationChangedListener { _, destination, _ ->
+            if (destination.id in topLevelDestinations) {
+                bottomNavigationView.visibility = View.GONE
+            } else {
+                bottomNavigationView.visibility = View.VISIBLE
+            }
         }
-
-//    private fun replaceFragment(fragment: Fragment){
-//        supportFragmentManager.beginTransaction().replace(R.id.frame_container, fragment).commit()
-//
-//    }
+    }
     override fun onSupportNavigateUp(): Boolean {
-        navController = findNavController(R.id.navHostFragmentContainerView)
         return navController.navigateUp() || super.onSupportNavigateUp()
     }
 }

@@ -8,10 +8,10 @@
     tools:context=".MainActivity"
     android:background="@color/background_color">
 
-<!--    <FrameLayout-->
-<!--        android:layout_width="match_parent"-->
-<!--        android:layout_height="match_parent"-->
-<!--        android:id="@+id/frame_container"/>-->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:id="@+id/frame_container"/>
 
     <androidx.fragment.app.FragmentContainerView
         android:id="@+id/navHostFragmentContainerView"
@@ -25,18 +25,23 @@
         app:layout_constraintTop_toTopOf="parent"
         app:navGraph="@navigation/nav_graph" />
 
-<!--    <com.google.android.material.bottomnavigation.BottomNavigationView-->
-<!--        android:layout_width="match_parent"-->
-<!--        android:layout_height="wrap_content"-->
-<!--        android:id="@+id/bottom_navigation"-->
-<!--        app:layout_constraintStart_toStartOf="parent"-->
-<!--        app:layout_constraintEnd_toEndOf="parent"-->
-<!--        app:layout_constraintBottom_toBottomOf="parent"-->
-<!--        app:menu="@menu/bottom_nav_menu"-->
-<!--        android:background="@color/bottom_nav_bar_color"-->
-<!--        app:itemIconTint="@color/text_hint_color"-->
-<!--        app:itemTextColor="@color/text_hint_color"-->
-<!--        app:itemIconSize="30dp"-->
-<!--        app:itemActiveIndicatorStyle="@style/App.Custom.Indicator"/>-->
+    <com.google.android.material.bottomnavigation.BottomNavigationView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:id="@+id/bottom_navigation"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:menu="@menu/bottom_nav_menu"
+        android:background="@color/bottom_nav_bar_color"
+        app:itemIconTint="@color/bottom_nav_item_color"
+        app:itemTextColor="@color/bottom_nav_item_color"
+        app:itemIconSize="30dp"
+        android:visibility="gone"
+        app:itemActiveIndicatorStyle="@null"
+        />
+
+
+
 
 </androidx.constraintlayout.widget.ConstraintLayout>

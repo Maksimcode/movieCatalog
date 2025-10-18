@@ -30,7 +30,7 @@ class LoginFragment : Fragment() {
         }
 
         binding.loginButton.setOnClickListener{
-            it.findNavController().navigate(R.id.action_loginFragment_to_mainFragment)
+            it.findNavController().navigate(R.id.main_flow_graph)
         }
 
         val loginEditText = binding.login
