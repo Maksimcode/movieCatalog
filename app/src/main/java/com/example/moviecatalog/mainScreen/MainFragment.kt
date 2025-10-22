@@ -1,14 +1,13 @@
-package com.example.moviecatalog
+package com.example.moviecatalog.mainScreen
 
 import android.os.Bundle
-import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
 import com.example.moviecatalog.databinding.FragmentMainBinding
 import com.example.moviecatalog.loginScreen.LoginViewModel
-import kotlin.getValue
 
 class MainFragment : Fragment() {
 

@@ -7,17 +7,17 @@
 
     <fragment
         android:id="@+id/bottom_main"
-        android:name="com.example.moviecatalog.MainFragment"
+        android:name="com.example.moviecatalog.mainScreen.MainFragment"
         android:label="fragment_main"
         tools:layout="@layout/fragment_main" />
     <fragment
         android:id="@+id/bottom_collections"
-        android:name="com.example.moviecatalog.CollectionFragment"
+        android:name="com.example.moviecatalog.collectionScreen.CollectionFragment"
         android:label="fragment_collection"
         tools:layout="@layout/fragment_collection" />
     <fragment
         android:id="@+id/bottom_profile"
-        android:name="com.example.moviecatalog.ProfileFragment"
+        android:name="com.example.moviecatalog.profileScreen.ProfileFragment"
         android:label="fragment_profile"
         tools:layout="@layout/fragment_profile" />
 </navigation>
