@@ -6,5 +6,6 @@
     <color name="gray">#B7B7B7</color>
     <color name="background_color">#150D0B</color>
     <color name="bottom_nav_bar_color">#1C1A19</color>
+    <color name="dark_gray">#484848</color>
 </resources>
 
