@@ -16,5 +16,15 @@
     <string name="to_login_button_text">Войти</string>
     <string name="gender_male">Мужчина</string>
     <string name="gender_female">Женщина</string>
+    <string name="logout_from_account">Выйти из аккаунта</string>
+    <string name="text_example_com">text@example.com</string>
+    <string name="profile_username">Имя</string>
+    <string name="profile_test_testovich">Тест Тестович</string>
+    <string name="profile_e_mail">E-mail</string>
+    <string name="profile_example_date">01.01.2022</string>
+    <string name="profile_gender_text">Пол</string>
+    <string name="bottom_bar_profile">Профиль</string>
+    <string name="bottom_bar_collections">Коллекции</string>
+    <string name="bottom_bar_main">Главное</string>
 
 </resources>
