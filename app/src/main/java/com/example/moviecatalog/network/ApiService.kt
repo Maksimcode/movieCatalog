@@ -1,5 +1,8 @@
 package com.example.moviecatalog.network
 
+import com.example.moviecatalog.loginScreen.LoginRequest
+import com.example.moviecatalog.loginScreen.LoginResponse
+import retrofit2.Response
 import retrofit2.http.Body
 import retrofit2.http.DELETE
 import retrofit2.http.GET
@@ -10,11 +13,11 @@ import retrofit2.http.Path
 interface ApiService {
 
     // Auth
-    @POST("account/register")
-    suspend fun getRegister()
+//    @POST("account/register")
+//    suspend fun register(@Body registerRequest: RegisterRequest)
 
     @POST("account/login")
-    suspend fun getLogin()
+    suspend fun login(@Body loginRequest: LoginRequest): LoginResponse
 
     @POST("account/logout")
     suspend fun logout()

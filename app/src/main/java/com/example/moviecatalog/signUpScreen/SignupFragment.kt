@@ -1,4 +1,4 @@
-package com.example.moviecatalog
+package com.example.moviecatalog.signUpScreen
 
 import android.os.Bundle
 import android.text.Editable
@@ -9,6 +9,7 @@ import android.view.ViewGroup
 import android.widget.EditText
 import androidx.fragment.app.Fragment
 import androidx.navigation.findNavController
+import com.example.moviecatalog.R
 import com.example.moviecatalog.databinding.FragmentSignupBinding
 import com.google.android.material.datepicker.MaterialDatePicker
 import java.text.SimpleDateFormat

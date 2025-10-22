@@ -1,4 +1,4 @@
-package com.example.moviecatalog.mainScreen
+package com.example.moviecatalog.movieScreen
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box

@@ -1,4 +1,4 @@
-package com.example.moviecatalog.mainScreen
+package com.example.moviecatalog.movieScreen
 
 import android.os.Bundle
 import androidx.activity.compose.setContent
