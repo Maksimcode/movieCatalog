@@ -42,9 +42,22 @@ class LoginViewModel(
     }
 
     fun logout() = viewModelScope.launch {
-        tokenRepository.clearToken()
-        _loginStatus.value = false
-        _loginStatus.value = null
+        val rawToken = tokenRepository.getToken()
+
+        val authHeaderValue = if (rawToken != null) "Bearer $rawToken" else null
+
+        if (authHeaderValue != null) {
+            try {
+                apiService.logout(authHeaderValue)
+            } catch (e: Exception) {
+                _errorMessage.value = "Ошибка при выходе: " + (e.message ?: "Неизвестная ошибка")
+            } finally {
+                tokenRepository.clearToken()
+
+                _loginStatus.value = false
+                _loginStatus.value = null
+            }
+        }
     }
 
     fun resetLoginStatus() {
