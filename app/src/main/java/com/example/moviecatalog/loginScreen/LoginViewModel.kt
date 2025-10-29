@@ -13,11 +13,19 @@ class LoginViewModel(
     private val tokenRepository: TokenRepository
 ) : ViewModel() {
 
-    private val _loginStatus = MutableLiveData<Boolean>()
-    val loginStatus: LiveData<Boolean> = _loginStatus
+    private val _loginStatus = MutableLiveData<Boolean?>()
+    val loginStatus: LiveData<Boolean?> = _loginStatus
 
     private val _errorMessage = MutableLiveData<String>()
     val errorMessage: LiveData<String> = _errorMessage
+
+    fun checkAuthStatus() = viewModelScope.launch {
+        val token = tokenRepository.getToken()
+
+        if (token != null) {
+            _loginStatus.value = true
+        }
+    }
 
     fun login(username: String, password: String) = viewModelScope.launch {
         val request = LoginRequest(username = username, password = password)
@@ -31,6 +39,16 @@ class LoginViewModel(
             _errorMessage.value = "Ошибка входа: " + (e.message ?: "Неизвестная ошибка")
             _loginStatus.value = false
         }
+    }
+
+    fun logout() = viewModelScope.launch {
+        tokenRepository.clearToken()
+        _loginStatus.value = false
+        _loginStatus.value = null
+    }
+
+    fun resetLoginStatus() {
+        _loginStatus.value = null
     }
 
 }

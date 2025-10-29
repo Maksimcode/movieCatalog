@@ -12,6 +12,10 @@ class TokenRepository(private val context: Context) {
         prefs.edit{ putString(TOKEN_KEY, token) }
     }
 
+    fun clearToken() {
+        prefs.edit { remove(TOKEN_KEY) }
+    }
+
     fun getToken(): String? {
         return prefs.getString(TOKEN_KEY, null)
     }
