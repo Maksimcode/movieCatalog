@@ -7,7 +7,7 @@
     <item
         android:id="@+id/bottom_collections"
         android:title="@string/bottom_bar_collections"
-        android:icon="@drawable/collection_icon"/>
+        android:icon="@drawable/bottom_bar_collection_icon"/>
     <item
         android:id="@+id/bottom_profile"
         android:title="@string/bottom_bar_profile"

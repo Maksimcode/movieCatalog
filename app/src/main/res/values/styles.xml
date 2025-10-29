@@ -23,6 +23,12 @@
         <item name="android:backgroundTint">@null</item>
     </style>
 
+    <style name="orange_button" parent="authorization_button">
+        <item name="android:background">@drawable/orange_button</item>
+        <item name="android:textColor">@color/white</item>
+        <item name="android:backgroundTint">@null</item>
+    </style>
+
     <style name="Base.Theme.BottomNavigation" parent="Theme.Material3.DayNight.NoActionBar">
         <item name="colorPrimary">@color/bottom_nav_bar_color</item>
         <item name="colorPrimaryVariant">@color/bottom_nav_bar_color</item>
