@@ -8,9 +8,14 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.EditText
 import androidx.fragment.app.Fragment
-import androidx.navigation.findNavController
+import androidx.fragment.app.viewModels
+import androidx.navigation.fragment.findNavController
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.ViewModelProvider
+import com.example.moviecatalog.MainActivity
 import com.example.moviecatalog.R
 import com.example.moviecatalog.databinding.FragmentSignupBinding
+import com.example.moviecatalog.network.AppContainer
 import com.google.android.material.datepicker.MaterialDatePicker
 import java.text.SimpleDateFormat
 import java.util.Calendar
@@ -21,6 +26,9 @@ class SignupFragment : Fragment() {
 
     private lateinit var binding: FragmentSignupBinding
     private var isGenderSelected = false
+
+    private val appContainer: AppContainer
+        get() = (requireActivity() as MainActivity).appContainer
 
     private fun checkAllFields(signupButton: View) {
 
@@ -51,6 +59,18 @@ class SignupFragment : Fragment() {
         }
 
         datePicker.show(parentFragmentManager, "DATE_PICKER_TAG")
+    }
+
+    private val viewModel: SignupViewModel by viewModels {
+        object : ViewModelProvider.Factory {
+            override fun <T : ViewModel> create(modelClass: Class<T>): T {
+                if (modelClass.isAssignableFrom(SignupViewModel::class.java)) {
+                    @Suppress("UNCHECKED_CAST")
+                    return SignupViewModel(appContainer.apiService, appContainer.tokenRepository) as T
+                }
+                throw IllegalArgumentException("Unknown ViewModel class")
+            }
+        }
     }
 
     override fun onCreateView(
@@ -98,13 +118,45 @@ class SignupFragment : Fragment() {
 
         super.onViewCreated(view, savedInstanceState)
         binding.goToLoginButton.setOnClickListener {
-            it.findNavController().popBackStack()
+            findNavController().popBackStack()
         }
 
         binding.signupButton.setOnClickListener {
-            it.findNavController().popBackStack()
+            val login = binding.signupLogin.text.toString()
+            val email = binding.signupEmail.text.toString()
+            val username = binding.signupUsername.text.toString()
+            val password = binding.signupPassword.text.toString()
+            val birthDateString = binding.signupDateOfBirth.text.toString()
+
+            val uiDateFormat = SimpleDateFormat("dd.MM.yyyy", Locale.getDefault())
+            val apiDateFormat = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault())
+
+            val date = uiDateFormat.parse(birthDateString)
+
+            val baseDate = apiDateFormat.format(date!!)
+            val isoDate = "${baseDate}T00:00:00.000Z"
+
+            val gender = when (binding.genderToggleGroup.checkedButtonId) {
+                binding.buttonMale.id -> 0
+                binding.buttonFemale.id -> 1
+                else -> 0
+            }
+
+            val request = SignupRequest(
+                userName = login,
+                name = username,
+                password = password,
+                email = email,
+                birthDate = isoDate,
+                gender = gender
+            )
+            viewModel.register(request)
+        }
+
+        viewModel.registrationStatus.observe(viewLifecycleOwner) { isSuccess ->
+            if (isSuccess == true) {
+                findNavController().navigate(R.id.action_signupFragment_to_main_flow_graph)
+            }
         }
     }
-
-
 }

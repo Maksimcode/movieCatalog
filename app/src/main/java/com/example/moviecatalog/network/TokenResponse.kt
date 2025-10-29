@@ -1,8 +1,8 @@
-package com.example.moviecatalog.loginScreen
+package com.example.moviecatalog.network
 
 import kotlinx.serialization.Serializable
 
 @Serializable
-data class LoginResponse(
+data class TokenResponse(
     val token: String
 )
