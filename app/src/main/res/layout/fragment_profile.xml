@@ -35,7 +35,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginStart="16dp"
-        android:text="Тест"
+        android:text="@string/profile_mock_text"
         android:textColor="@color/white"
         android:textSize="24sp"
         app:layout_constraintBottom_toBottomOf="@+id/imageFilterView5"
@@ -75,7 +75,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="12dp"
                 android:textColor="@color/orange"
-                android:text="@string/text_example_com"
+                android:text="@string/profile_mock_text"
                 android:inputType="textEmailAddress"
                 android:clickable="false"
                 android:focusable="false"
@@ -97,7 +97,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="12dp"
                 android:textColor="@color/orange"
-                android:text="@string/profile_test_testovich"
+                android:text="@string/profile_mock_text"
                 android:inputType="text"
                 android:clickable="false"
                 android:focusable="false"
@@ -118,19 +118,21 @@
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="12dp"
                 android:textColor="@color/orange"
-                android:text="@string/profile_example_date"
+                android:text="@string/profile_mock_text"
                 android:inputType="date"
                 android:clickable="false"
                 android:focusable="false"
                 android:cursorVisible="false"/>
+
             <TextView
                 android:id="@+id/profile_gender_textView"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="8dp"
+                android:text="@string/profile_gender_text"
                 android:textColor="@color/gray"
-                android:textSize="16sp"
-                android:text="@string/profile_gender_text" />
+                android:textSize="16sp" />
+
             <com.google.android.material.button.MaterialButtonToggleGroup
                 android:id="@+id/genderToggleGroup"
                 android:layout_width="match_parent"
@@ -139,8 +141,7 @@
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:selectionRequired="true"
-                app:singleSelection="true"
-                app:checkedButton="@id/buttonFemale">
+                app:singleSelection="true">
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/buttonMale"
@@ -152,10 +153,7 @@
                     app:backgroundTint="@color/gender_selection_background_color"
                     app:strokeColor="@color/gray"
                     app:strokeWidth="1dp"
-                    app:shapeAppearanceOverlay="@style/ShapeAppearance.App.SegmentedButton"
-                    android:clickable="false"
-                    android:focusable="false"
-                    android:cursorVisible="false"/>
+                    app:shapeAppearanceOverlay="@style/ShapeAppearance.App.SegmentedButton" />
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/buttonFemale"
@@ -167,10 +165,7 @@
                     app:backgroundTint="@color/gender_selection_background_color"
                     app:strokeColor="@color/gray"
                     app:strokeWidth="1dp"
-                    app:shapeAppearanceOverlay="@style/ShapeAppearance.App.SegmentedButton"
-                    android:clickable="false"
-                    android:focusable="false"
-                    android:cursorVisible="false"/>
+                    app:shapeAppearanceOverlay="@style/ShapeAppearance.App.SegmentedButton" />
 
             </com.google.android.material.button.MaterialButtonToggleGroup>
         </LinearLayout>

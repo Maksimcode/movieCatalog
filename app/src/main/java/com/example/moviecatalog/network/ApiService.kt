@@ -1,6 +1,7 @@
 package com.example.moviecatalog.network
 
 import com.example.moviecatalog.loginScreen.LoginRequest
+import com.example.moviecatalog.profileScreen.ProfileRequest
 import com.example.moviecatalog.signUpScreen.SignupRequest
 import retrofit2.http.Body
 import retrofit2.http.DELETE
@@ -55,10 +56,7 @@ interface ApiService {
     // User
 
     @GET("account/profile")
-    suspend fun getProfile()
-
-    @PUT("account/profile")
-    suspend fun putProfile()
+    suspend fun getProfile(@Header("Authorization") authHeader: String): ProfileRequest
 
 
 }

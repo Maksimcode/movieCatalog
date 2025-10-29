@@ -8,11 +8,6 @@
     tools:context=".MainActivity"
     android:background="@color/background_color">
 
-    <FrameLayout
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:id="@+id/frame_container"/>
-
     <androidx.fragment.app.FragmentContainerView
         android:id="@+id/navHostFragmentContainerView"
         android:name="androidx.navigation.fragment.NavHostFragment"
@@ -40,8 +35,5 @@
         android:visibility="visible"
         app:itemActiveIndicatorStyle="@null"
         />
-
-
-
 
 </androidx.constraintlayout.widget.ConstraintLayout>

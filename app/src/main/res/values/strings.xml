@@ -23,6 +23,7 @@
     <string name="profile_e_mail">E-mail</string>
     <string name="profile_example_date">01.01.2022</string>
     <string name="profile_gender_text">Пол</string>
+    <string name="profile_mock_text">Идёт загрузка…</string>
     <string name="bottom_bar_profile">Профиль</string>
     <string name="bottom_bar_collections">Коллекции</string>
     <string name="bottom_bar_main">Главное</string>
