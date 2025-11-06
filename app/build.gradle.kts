@@ -64,6 +64,8 @@ dependencies {
     // Сериализация JSON
     implementation(libs.kotlinx.serialization.json)
 
+    implementation(libs.coil)
+
     implementation(libs.androidx.activity.compose.v1110)
 
     implementation(libs.ui)

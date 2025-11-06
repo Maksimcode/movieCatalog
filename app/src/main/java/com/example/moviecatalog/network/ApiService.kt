@@ -1,6 +1,7 @@
 package com.example.moviecatalog.network
 
 import com.example.moviecatalog.loginScreen.LoginRequest
+import com.example.moviecatalog.mainScreen.MoviesPagedListModel
 import com.example.moviecatalog.profileScreen.ProfileRequest
 import com.example.moviecatalog.signUpScreen.SignupRequest
 import retrofit2.http.Body
@@ -10,6 +11,7 @@ import retrofit2.http.Header
 import retrofit2.http.POST
 import retrofit2.http.PUT
 import retrofit2.http.Path
+import retrofit2.http.Query
 
 interface ApiService {
 
@@ -26,7 +28,7 @@ interface ApiService {
     // FavoritesMovies
 
     @GET("favorites")
-    suspend fun getFavorites()
+    suspend fun getFavorites(@Header("Authorization") authHeader: String): List<MoviesPagedListModel>
 
     @POST("account/favorites/{id}/add")
     suspend fun addFavorite(@Path("id") id: String)
@@ -37,7 +39,7 @@ interface ApiService {
     // Movie
 
     @GET("movies/{page}")
-    suspend fun getMovies(@Path("page") id: String)
+    suspend fun getMovies(@Path("page") page: Int): MoviesPagedListModel
 
     @GET("movies/details/{id}")
     suspend fun getDetails(@Path("id") id: String)
