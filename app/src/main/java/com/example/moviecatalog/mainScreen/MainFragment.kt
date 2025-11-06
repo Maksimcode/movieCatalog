@@ -52,6 +52,7 @@ class MainFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
         setupGalleryRecyclerView()
         observeViewModel()
+        setupNestedScrollListener()
     }
 
     private fun setupGalleryRecyclerView() {
@@ -66,12 +67,27 @@ class MainFragment : Fragment() {
         )
 
         binding.galleryRecyclerView.apply {
-            setHasFixedSize(true)
+            setHasFixedSize(false)
             layoutManager = galleryLayoutManager
             adapter = galleryAdapter
 
-            addOnScrollListener(paginationScrollListener)
+
         }
+    }
+
+    private fun setupNestedScrollListener() {
+        binding.root.setOnScrollChangeListener(
+            androidx.core.widget.NestedScrollView.OnScrollChangeListener { v, _, scrollY, _, _ ->
+
+                if (scrollY == (v.getChildAt(0).measuredHeight - v.measuredHeight)) {
+
+                    val isLoading = viewModel.loading.value ?: false
+                    if (!isLoading && !viewModel.isLastPage) {
+                        viewModel.loadNextPage()
+                    }
+                }
+            }
+        )
     }
 
     private fun observeViewModel() {
@@ -97,29 +113,4 @@ class MainFragment : Fragment() {
         }
     }
 
-
-
-    private val paginationScrollListener = object : RecyclerView.OnScrollListener() {
-        override fun onScrolled(recyclerView: RecyclerView, dx: Int, dy: Int) {
-            super.onScrolled(recyclerView, dx, dy)
-
-            if (dy > 0) {
-                val layoutManager = recyclerView.layoutManager as LinearLayoutManager
-                val visibleItemCount = layoutManager.childCount
-                val totalItemCount = layoutManager.itemCount
-                val firstVisibleItemPosition = layoutManager.findFirstVisibleItemPosition()
-
-                val isLoading = viewModel.loading.value ?: false
-
-                if (!isLoading && !viewModel.isLastPage) {
-                    val threshold = 5
-                    if ((visibleItemCount + firstVisibleItemPosition) >= totalItemCount - threshold
-                        && firstVisibleItemPosition >= 0) {
-
-                        viewModel.loadNextPage()
-                    }
-                }
-            }
-        }
-    }
 }
