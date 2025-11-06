@@ -44,7 +44,8 @@ class MainViewModel(
                 val currentList = _galleryMovies.value.orEmpty().toMutableList()
 
                 response.movies?.let { newMovies ->
-                    currentList.addAll(newMovies)
+                    val moviesForGallery = newMovies.drop(1)
+                    currentList.addAll(moviesForGallery)
                     _galleryMovies.postValue(currentList)
 
                     if (page == 1 && _promotedMovie.value == null && newMovies.isNotEmpty()) {
