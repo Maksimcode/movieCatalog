@@ -9,7 +9,15 @@
         android:id="@+id/bottom_main"
         android:name="com.example.moviecatalog.mainScreen.MainFragment"
         android:label="fragment_main"
-        tools:layout="@layout/fragment_main" />
+        tools:layout="@layout/fragment_main" >
+        <action
+            android:id="@+id/action_bottom_main_to_movieFragment"
+            app:destination="@id/movieFragment" >
+            <argument
+                android:name="movieId"
+                app:argType="string" />
+        </action>
+    </fragment>
     <fragment
         android:id="@+id/bottom_collections"
         android:name="com.example.moviecatalog.collectionScreen.CollectionFragment"
@@ -25,5 +33,14 @@
             app:destination="@id/loginFragment"
             app:popUpTo="@id/nav_graph"
             app:popUpToInclusive="true" />
+    </fragment>
+    <fragment
+        android:id="@+id/movieFragment"
+        android:name="com.example.moviecatalog.movieScreen.MovieFragment"
+        android:label="fragment_movie"
+        tools:layout="@layout/fragment_movie">
+        <argument
+            android:name="movieId"
+            app:argType="string" />
     </fragment>
 </navigation>

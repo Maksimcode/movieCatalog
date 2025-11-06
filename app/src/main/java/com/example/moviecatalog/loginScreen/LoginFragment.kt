@@ -13,7 +13,6 @@ import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
-import androidx.navigation.findNavController
 import androidx.navigation.fragment.findNavController
 import com.example.moviecatalog.MainActivity
 import com.example.moviecatalog.R
@@ -75,7 +74,7 @@ class LoginFragment : Fragment() {
         }
 
         binding.goToSignupButton.setOnClickListener {
-            it.findNavController().navigate(R.id.action_loginFragment_to_signupFragment)
+            findNavController().navigate(R.id.action_loginFragment_to_signupFragment)
         }
 
         binding.loginButton.setOnClickListener {
