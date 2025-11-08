@@ -60,6 +60,7 @@ import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.FavoriteBorder
 import androidx.compose.material3.Icon
+import androidx.compose.ui.graphics.lerp
 
 private val HEADER_HEIGHT = 250.dp
 
@@ -353,6 +354,15 @@ fun ReviewCard(review: ReviewModel) {
     } else {
         review.author.nickName ?: "Аноним"
     }
+
+    val redColor = Color(0xFFDF2800)
+    val greenColor = Color(0xFF4CAF50)
+
+    val minRating = 1
+    val maxRating = 10
+    val fraction = (review.rating - minRating).toFloat() / (maxRating - minRating).toFloat()
+
+    val ratingColor = lerp(start = redColor, stop = greenColor, fraction = fraction)
     Box(
         modifier = Modifier
             .fillMaxWidth()
@@ -431,7 +441,7 @@ fun ReviewCard(review: ReviewModel) {
                 .width(42.dp)
                 .height(28.dp)
                 .clip(RoundedCornerShape(16.dp))
-                .background(Color(0xFFDF2800)),
+                .background(ratingColor),
             contentAlignment = Alignment.Center
         ) {
             Text(
