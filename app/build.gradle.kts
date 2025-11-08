@@ -1,8 +1,15 @@
+buildscript {
+    dependencies {
+        classpath(libs.detekt.gradlePlugin)
+    }
+}
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.jetbrains.kotlin.serialization)
+    id("io.gitlab.arturbosch.detekt") version("1.23.8")
     id("androidx.navigation.safeargs.kotlin")
 }
 
@@ -34,6 +41,8 @@ android {
         targetCompatibility = JavaVersion.VERSION_11
     }
 
+
+
     kotlinOptions {
         jvmTarget = "11"
     }
@@ -59,6 +68,9 @@ dependencies {
     implementation(libs.androidx.navigation.fragment.ktx)
     implementation(libs.androidx.navigation.ui.ktx)
 
+
+    implementation(libs.gitlab.detekt.formatting)
+    implementation(libs.gitlab.detekt.cli)
 
     // Работа с сетью
     implementation(libs.retrofit.core)
@@ -88,4 +100,19 @@ dependencies {
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
     implementation(libs.androidx.material.icons.extended)
+    detektPlugins(libs.detekt.formatting)
+}
+
+subprojects {
+    apply {
+        plugin(rootProject.libs.plugins.detekt.get().pluginId)
+    }
+    detekt {
+        autoCorrect = true
+        config.setFrom("$rootDir/Users/maksimshevtsov/Downloads/Telegram Desktop/detekt_for_base_mad.yml")
+    }
+    dependencies {
+        detektPlugins(rootProject.libs.detekt.formatting)
+        detekt(rootProject.libs.detekt.cli)
+    }
 }
