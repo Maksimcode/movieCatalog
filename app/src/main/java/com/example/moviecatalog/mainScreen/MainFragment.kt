@@ -10,7 +10,6 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
-import androidx.recyclerview.widget.RecyclerView
 import coil.load
 import com.example.moviecatalog.MainActivity
 import com.example.moviecatalog.R
@@ -121,7 +120,8 @@ class MainFragment : Fragment() {
     }
 
     private fun navigateToDetails(movieId: String) {
-        findNavController().navigate(R.id.action_bottom_main_to_movieFragment)
+        val action = MainFragmentDirections.actionBottomMainToMovieFragment(movieId = movieId)
+        findNavController().navigate(action)
     }
 
 }
