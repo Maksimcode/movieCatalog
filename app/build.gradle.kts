@@ -9,7 +9,7 @@ plugins {
     alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.jetbrains.kotlin.serialization)
-    id("io.gitlab.arturbosch.detekt") version("1.23.8")
+    alias(libs.plugins.detekt)
     id("androidx.navigation.safeargs.kotlin")
 }
 
@@ -68,10 +68,6 @@ dependencies {
     implementation(libs.androidx.navigation.fragment.ktx)
     implementation(libs.androidx.navigation.ui.ktx)
 
-
-    implementation(libs.gitlab.detekt.formatting)
-    implementation(libs.gitlab.detekt.cli)
-
     // Работа с сетью
     implementation(libs.retrofit.core)
     implementation(libs.retrofit.converter.kotlinxserialization)
@@ -100,7 +96,6 @@ dependencies {
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
     implementation(libs.androidx.material.icons.extended)
-    detektPlugins(libs.detekt.formatting)
 }
 
 subprojects {
@@ -109,7 +104,7 @@ subprojects {
     }
     detekt {
         autoCorrect = true
-        config.setFrom("$rootDir/Users/maksimshevtsov/Downloads/Telegram Desktop/detekt_for_base_mad.yml")
+        config.setFrom("$rootDir/config/detekt/detekt_for_base_mad.yml")
     }
     dependencies {
         detektPlugins(rootProject.libs.detekt.formatting)
