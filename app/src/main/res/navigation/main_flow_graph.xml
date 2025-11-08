@@ -22,7 +22,14 @@
         android:id="@+id/bottom_collections"
         android:name="com.example.moviecatalog.collectionScreen.CollectionFragment"
         android:label="fragment_collection"
-        tools:layout="@layout/fragment_collection" />
+        tools:layout="@layout/fragment_collection" >
+        <action
+            android:id="@+id/action_bottom_collections_to_collectionDetailsFragment2"
+            app:destination="@id/collectionDetailsFragment" />
+        <action
+            android:id="@+id/action_bottom_collections_to_createCollectionFragment2"
+            app:destination="@id/createCollectionFragment" />
+    </fragment>
     <fragment
         android:id="@+id/bottom_profile"
         android:name="com.example.moviecatalog.profileScreen.ProfileFragment"
@@ -42,5 +49,65 @@
         <argument
             android:name="movieId"
             app:argType="string" />
+    </fragment>
+    <fragment
+        android:id="@+id/changeCollectionScreen"
+        android:name="com.example.moviecatalog.collectionScreen.ChangeCollectionScreen"
+        android:label="fragment_change_collection_screen"
+        tools:layout="@layout/fragment_change_collection_screen" >
+        <argument
+            android:name="collectionId"
+            app:argType="string" />
+        <action
+            android:id="@+id/action_changeCollectionScreen_to_collectionDetailsFragment"
+            app:destination="@id/collectionDetailsFragment" />
+        <action
+            android:id="@+id/action_changeCollectionScreen_to_iconSelectionFragment3"
+            app:destination="@id/iconSelectionFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/createCollectionFragment"
+        android:name="com.example.moviecatalog.collectionScreen.CreateCollectionFragment"
+        android:label="fragment_create_collection"
+        tools:layout="@layout/fragment_create_collection" >
+        <action
+            android:id="@+id/action_createCollectionFragment_to_bottom_collections2"
+            app:destination="@id/bottom_collections" />
+        <action
+            android:id="@+id/action_createCollectionFragment_to_collectionDetailsFragment2"
+            app:destination="@id/collectionDetailsFragment" />
+        <action
+            android:id="@+id/action_createCollectionFragment_to_iconSelectionFragment2"
+            app:destination="@id/iconSelectionFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/iconSelectionFragment"
+        android:name="com.example.moviecatalog.collectionScreen.IconSelectionFragment"
+        android:label="fragment_icon_selection"
+        tools:layout="@layout/fragment_icon_selection" >
+        <action
+            android:id="@+id/action_iconSelectionFragment_to_createCollectionFragment"
+            app:destination="@id/createCollectionFragment" />
+        <action
+            android:id="@+id/action_iconSelectionFragment_to_changeCollectionScreen"
+            app:destination="@id/changeCollectionScreen" />
+    </fragment>
+    <fragment
+        android:id="@+id/collectionDetailsFragment"
+        android:name="com.example.moviecatalog.collectionScreen.CollectionDetailsFragment"
+        android:label="fragment_collection_details"
+        tools:layout="@layout/fragment_collection_details" >
+        <argument
+            android:name="collectionId"
+            app:argType="string" />
+        <action
+            android:id="@+id/action_collectionDetailsFragment_to_bottom_collections2"
+            app:destination="@id/bottom_collections" />
+        <action
+            android:id="@+id/action_collectionDetailsFragment_to_changeCollectionScreen"
+            app:destination="@id/changeCollectionScreen" />
+        <action
+            android:id="@+id/action_collectionDetailsFragment_to_movieFragment3"
+            app:destination="@id/movieFragment" />
     </fragment>
 </navigation>
